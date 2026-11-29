@@ -6,22 +6,26 @@ export const translations = {
       about: 'Sobre mí',
     },
     hero: {
-      badge: "It's me",
+      badge: 'Ingeniería de software',
+      viewProjects: 'Ver proyectos',
       name1: 'Henry',
       name2: 'Enoch',
       lastName: 'Francisco Vázquez',
       description:
-        'Ingeniero de Software con afinidad al desarrollo web y enfoque Full Stack. Me gusta crear aplicaciones escalables y funcionales, combinando diseño intuitivo con soluciones eficientes tanto en frontend como en backend.',
+        'Soy ingeniero de software con más de dos años de experiencia desarrollando soluciones a medida. Me especializo en Laravel y trabajo con React y APIs REST para construir sistemas web, plataformas administrativas y aplicaciones móviles.',
       downloadCv: 'Descargar CV',
     },
     footer: {
-      copyright: 'Henry Enoch Francisco Vázquez ©',
+      role: 'Desarrollador Full Stack',
+      navigation: 'Navegación',
+      profiles: 'Perfiles y contacto',
     },
     projects: {
       subtitle: 'Mis Proyectos',
       title: 'Proyectos en los que he trabajado',
       description:
-        'Desde el año 2024 he participado en proyectos académicos, de emprendimiento y empresariales. Estas experiencias me han permitido colaborar en el desarrollo de aplicaciones móviles, plataformas web y sistemas administrativos, fortaleciendo mis conocimientos en levantamiento de requisitos, diseño y desarrollo de software, modelado y gestión de bases de datos, integración de APIs y despliegue de aplicaciones.',
+        'Estos proyectos muestran cómo he aplicado el desarrollo full stack a operaciones logísticas, fisioterapia, salud materna y servicios de impresión. Mi trabajo ha abarcado desde el análisis de requisitos y el diseño de bases de datos hasta la integración de APIs y el despliegue.',
+      closeDetails: 'Cerrar ficha del proyecto',
       modalDescription: 'Descripción',
       technologies: 'Tecnologías',
       features: 'Funcionalidades',
@@ -115,13 +119,16 @@ Cada solicitud pasa por un flujo de estados que tanto el cliente como el adminis
       },
     },
     about: {
+      interestTitle: 'Fórmula 1',
+      interest: 'Fuera del código, disfruto seguir la Fórmula 1.',
       subtitle: 'Quién soy',
       title: 'Sobre mí',
       intro:
-        'Desde pequeño sentí una gran curiosidad por el mundo tecnológico y desde inicios del 2024 empecé a participar en el desarrollo de software empresarial.',
-      p1: 'Estudio Ingeniería de Software en la Universidad Veracruzana, próximo a egresar en julio de 2026.',
-      p2: 'He trabajado desarrollando sistemas reales tanto trabajando para empresas como de manera independiente. Lo cual no solo me ha ayudado a aprender sobre el desarrollo del software, sino también del mantenimiento y la administración en ambientes de producción reales.',
-      p3: 'Creo que el buen software no se trata solo de que funcione, sino de que sea fácil de mantener, agradable de usar y resuelva un problema de verdad.',
+        'Llevo proyectos de software desde el análisis de requisitos hasta su puesta en producción.',
+      p1: 'Me formé en Ingeniería de Software en la Universidad Veracruzana, campus Coatzacoalcos.',
+      p2: 'En Rotomfit lideré el desarrollo de una plataforma para una clínica de fisioterapia y administré su infraestructura Linux. En GPC Logística desarrollé e integré módulos de un ERP para operaciones administrativas y de transporte.',
+      p3: 'Priorizo el código mantenible, las pruebas unitarias, la integración continua y el control de versiones con Git. También tengo experiencia en desarrollo asistido por IA con Claude Code, agentes de IA y servidores MCP.',
+      p4: 'Me interesa entender cómo trabaja cada equipo antes de definir una solución. En GPC Logística, por ejemplo, trabajé en la centralización de las solicitudes de pago de las sucursales e integré datos de rastreo para facilitar el seguimiento de los viajes. Me gusta trabajar en sistemas que ayudan a que esas tareas cotidianas sean más claras y fáciles de coordinar.',
       stats: {
         years: 'Años de experiencia',
         projects: 'Proyectos realizados',
@@ -138,7 +145,7 @@ Cada solicitud pasa por un flujo de estados que tanto el cliente como el adminis
         availabilityValue: 'Disponible',
         modalityValue: 'Remoto / Presencial',
         focusValue: 'Full Stack',
-        languagesValue: 'Español · Inglés básico',
+        languagesValue: 'Español nativo · Inglés técnico básico',
       },
       workStyle: {
         results: {
@@ -180,22 +187,26 @@ Cada solicitud pasa por un flujo de estados que tanto el cliente como el adminis
       about: 'About me',
     },
     hero: {
-      badge: "It's me",
+      badge: 'Software engineering',
+      viewProjects: 'View projects',
       name1: 'Henry',
       name2: 'Enoch',
       lastName: 'Francisco Vázquez',
       description:
-        'Software Engineer with an affinity for web development and a Full Stack approach. I enjoy creating scalable and functional applications, combining intuitive design with efficient solutions on both frontend and backend.',
+        'I’m a software engineer with over two years of experience building custom software. I specialize in Laravel and work with React and REST APIs to build web systems, administrative platforms, and mobile apps.',
       downloadCv: 'Download CV',
     },
     footer: {
-      copyright: 'Henry Enoch Francisco Vázquez ©',
+      role: 'Full Stack Developer',
+      navigation: 'Navigation',
+      profiles: 'Profiles and contact',
     },
     projects: {
       subtitle: 'My Projects',
       title: "Projects I've worked on",
       description:
-        'Since 2024 I have participated in academic, entrepreneurial and business projects. These experiences have allowed me to collaborate on the development of mobile applications, web platforms and administrative systems, strengthening my knowledge in requirements gathering, software design and development, database modeling and management, API integration and application deployment.',
+        'These projects show how I’ve applied full-stack development to logistics, physical therapy, maternal health, and print services. My work has covered requirements analysis, database design, API integration, and deployment.',
+      closeDetails: 'Close project details',
       modalDescription: 'Description',
       technologies: 'Technologies',
       features: 'Features',
@@ -289,13 +300,16 @@ Each request goes through a status flow that both the client and administrator c
       },
     },
     about: {
+      interestTitle: 'Formula 1',
+      interest: 'Away from the keyboard, I enjoy following Formula 1.',
       subtitle: 'Who I am',
       title: 'About me',
       intro:
-        "Since I was a child I felt a great curiosity for the technological world and since early 2024 I started participating in enterprise software development.",
-      p1: 'I study Software Engineering at Universidad Veracruzana, about to graduate in July 2026.',
-      p2: 'I have worked developing real systems both working for companies and independently. This has not only helped me learn about software development, but also about maintenance and administration in real production environments.',
-      p3: 'I believe good software is not just about it working, but about being easy to maintain, pleasant to use, and solving a real problem.',
+        'I take software projects from requirements analysis through to production.',
+      p1: 'I studied Software Engineering at Universidad Veracruzana’s Coatzacoalcos campus.',
+      p2: 'At Rotomfit, I led development of a platform for a physical therapy clinic and managed its Linux infrastructure. At GPC Logística, I built and integrated ERP modules for administrative and transport operations.',
+      p3: 'I prioritize maintainable code, unit testing, continuous integration, and version control with Git. I also have experience with AI-assisted development using Claude Code, AI agents, and MCP servers.',
+      p4: 'I like to understand how each team works before designing a solution. At GPC Logística, for example, I helped bring branch payment requests into one system and integrated tracking data to make it easier to monitor trips. I enjoy building software that makes everyday tasks clearer and easier to coordinate.',
       stats: {
         years: 'Years of experience',
         projects: 'Projects completed',
@@ -312,7 +326,7 @@ Each request goes through a status flow that both the client and administrator c
         availabilityValue: 'Available',
         modalityValue: 'Remote / On-site',
         focusValue: 'Full Stack',
-        languagesValue: 'Spanish · Basic English',
+        languagesValue: 'Native Spanish · Basic technical English',
       },
       workStyle: {
         results: {

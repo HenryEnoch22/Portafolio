@@ -1,7 +1,58 @@
 ---
-const YEAR = new Date().getFullYear();
+import { translations } from '../../i18n/translations';
+
+const { footer, nav, hero } = translations.es;
+const year = new Date().getFullYear();
+const socials = [
+    { name: 'GitHub', icon: 'github', href: 'https://github.com/HenryEnoch22' },
+    { name: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/henry-v%C3%A1zquez-5066282b0' },
+    { name: 'Instagram', icon: 'instagram', href: 'https://instagram.com/henryyvqz' },
+    { name: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/2201357424' },
+];
 ---
 
-<footer class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 text-center p-4 text-sm text-gray-500 dark:text-gray-400">
-    <p data-i18n="footer.copyright"> Henry Enoch Francisco Vázquez © {YEAR} </p>
+<footer class="site-footer">
+    <div class="page-shell">
+        <div class="footer-layout">
+            <div class="footer-profile">
+                <a href="#inicio" class="footer-name">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>Henry Enoch Francisco Vázquez</span>
+                </a>
+                <p data-i18n="footer.role">{footer.role}</p>
+                <a href="/cv/Henry_Enoch_Francisco_Vazquez_CV.pdf" download class="footer-cv">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span data-i18n="hero.downloadCv">{hero.downloadCv}</span>
+                </a>
+            </div>
+
+            <nav aria-labelledby="footer-nav-title">
+                <h2 id="footer-nav-title" data-i18n="footer.navigation">{footer.navigation}</h2>
+                <ul class="footer-links">
+                    <li><a href="#inicio" data-i18n="nav.home">{nav.home}</a></li>
+                    <li><a href="#proyectos" data-i18n="nav.projects">{nav.projects}</a></li>
+                    <li><a href="#sobre-mi" data-i18n="nav.about">{nav.about}</a></li>
+                </ul>
+            </nav>
+
+            <div>
+                <h2 data-i18n="footer.profiles">{footer.profiles}</h2>
+                <ul class="footer-links">
+                    {socials.map(({ name, icon, href }) => (
+                        <li>
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                                <i class={`fa-brands fa-${icon}`} aria-hidden="true"></i>
+                                {name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© {year} Henry Enoch Francisco Vázquez</p>
+            <span class="checkered-flag" aria-hidden="true"></span>
+        </div>
+    </div>
 </footer>

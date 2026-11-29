@@ -68,7 +68,7 @@ export default function ProjectsGrid() {
                 <div
                     ref={trackRef}
                     onScroll={handleScroll}
-                    className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [-webkit-overflow-scrolling:touch]"
+                    className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-3 pb-4 [-webkit-overflow-scrolling:touch]"
                 >
                     {projects.map((project) => (
                         <div
@@ -87,7 +87,7 @@ export default function ProjectsGrid() {
                 <div className="flex items-center justify-center gap-4 mt-2">
                     <button
                         onClick={() => scrollByStep(-1)}
-                        className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/50 transition disabled:opacity-30 disabled:pointer-events-none"
+                        className="carousel-arrow"
                         disabled={currentSlide === 0}
                         aria-label="Anterior"
                     >
@@ -99,11 +99,8 @@ export default function ProjectsGrid() {
                             <button
                                 key={project.id}
                                 onClick={() => scrollToSlide(i)}
-                                className={`h-2 rounded-full transition-all duration-300 ${
-                                    i === currentSlide
-                                        ? "w-6 bg-blue-600"
-                                        : "w-2 bg-gray-300 dark:bg-gray-700 hover:bg-gray-400 dark:hover:bg-gray-600"
-                                }`}
+                                className="carousel-indicator"
+                                aria-current={i === currentSlide ? "true" : undefined}
                                 aria-label={`Ir al proyecto ${i + 1}`}
                             />
                         ))}
@@ -111,7 +108,7 @@ export default function ProjectsGrid() {
 
                     <button
                         onClick={() => scrollByStep(1)}
-                        className="w-9 h-9 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500/50 transition disabled:opacity-30 disabled:pointer-events-none"
+                        className="carousel-arrow"
                         disabled={currentSlide === projects.length - 1}
                         aria-label="Siguiente"
                     >

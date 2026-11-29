@@ -1,27 +1,25 @@
 ---
 import ProjectsGrid from "../react/projects/ProjectsGrid";
+import { translations } from '../../i18n/translations';
+const { projects } = translations.es;
 ---
 
-<section id="proyectos" class="relative py-6 px-5">
-    <div class="max-w-6xl mx-auto">
+<section id="proyectos" class="content-section projects-section">
+    <div class="page-shell">
 
-        <div class="mb-16">
-            <p class="text-blue-500 font-bold tracking-widest text-sm uppercase mb-3 reveal" data-i18n="projects.subtitle">
+        <header class="section-heading">
+            <p class="section-label" data-i18n="projects.subtitle">
                 Mis Proyectos
             </p>
 
-            <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 dark:text-white reveal" data-i18n="projects.title">
+            <h2 data-i18n="projects.title">
                 Proyectos en los que he trabajado
             </h2>
 
-            <p class="text-lg text-gray-500 dark:text-gray-400 leading-relaxed whitespace-pre-line text-justify reveal" data-i18n="projects.description">
-                Desde el año 2024 he participado en proyectos académicos, de emprendimiento y empresariales. Estas experiencias me han permitido colaborar en el desarrollo de aplicaciones móviles, plataformas web y sistemas administrativos, fortaleciendo mis conocimientos en levantamiento de requisitos, diseño y desarrollo de software, modelado y gestión de bases de datos, integración de APIs y despliegue de aplicaciones.
-            </p>
-        </div>
+            <p class="projects-intro" data-i18n="projects.description">{projects.description}</p>
+        </header>
 
-        <div class="reveal">
-            <ProjectsGrid client:load />
-        </div>
+        <ProjectsGrid client:load />
 
     </div>
 </section>

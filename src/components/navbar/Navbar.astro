@@ -3,215 +3,43 @@ import ThemeToggle from '../react/ThemeToggle.tsx';
 import LanguageToggle from '../react/LanguageToggle.tsx';
 ---
 
-<header class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm dark:shadow-gray-950/50 sticky top-0 z-40">
-
-    <nav class="max-w-7xl 2xl:max-w-[1600px] mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-10 py-4 relative">
-
-        <div class="flex items-center gap-4 sm:gap-6 md:gap-8">
-
-            <div class="font-semibold text-gray-500 dark:text-gray-400 flex items-center gap-4 sm:gap-6 text-sm sm:text-base">
-
-                <a
-                    href="#inicio"
-                    class="nav-link border-b-2 border-transparent hover:text-gray-900 dark:hover:text-white transition pb-1"
-                    data-nav-link="inicio"
-                    data-i18n="nav.home"
-                >
-                    Inicio
-                </a>
-
-                <a
-                    href="#proyectos"
-                    class="nav-link border-b-2 border-transparent hover:text-gray-900 dark:hover:text-white transition pb-1"
-                    data-nav-link="proyectos"
-                    data-i18n="nav.projects"
-                >
-                    Proyectos
-                </a>
-
-                <a
-                    href="#sobre-mi"
-                    class="nav-link border-b-2 border-transparent hover:text-gray-900 dark:hover:text-white transition pb-1"
-                    data-nav-link="sobre-mi"
-                    data-i18n="nav.about"
-                >
-                    Sobre mí
-                </a>
-
-            </div>
-
+<header class="site-header">
+    <nav class="page-shell site-nav">
+        <a href="#inicio" class="site-brand" aria-label="Henry Enoch Francisco Vázquez">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Henry Enoch</span>
+        </a>
+        <div class="nav-links">
+            <a href="#inicio" data-nav-link="inicio" data-i18n="nav.home" aria-current="location">Inicio</a>
+            <a href="#proyectos" data-nav-link="proyectos" data-i18n="nav.projects">Proyectos</a>
+            <a href="#sobre-mi" data-nav-link="sobre-mi" data-i18n="nav.about">Sobre mí</a>
         </div>
-
-        <div class="flex items-center gap-2">
-            <div class="hidden md:flex items-center gap-2">
-                <LanguageToggle client:load />
-                <ThemeToggle client:load />
-            </div>
-
-            <button
-                id="menu-toggle"
-                class="md:hidden relative w-9 h-9 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition text-lg"
-                aria-label="Toggle menu"
-            >
-                <i class="fa-solid fa-bars"></i>
-            </button>
+        <div class="nav-controls">
+            <LanguageToggle client:load />
+            <ThemeToggle client:load />
         </div>
-
-        <div
-            id="mobile-menu"
-            class="hidden md:hidden absolute top-full right-0 mt-2 w-56 z-50 bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden"
-        >
-            <div class="py-2">
-
-                <a
-                    href="#inicio"
-                    class="nav-link block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition font-medium"
-                    data-nav-link="inicio"
-                    data-i18n="nav.home"
-                >
-                    Inicio
-                </a>
-
-                <a
-                    href="#proyectos"
-                    class="nav-link block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition font-medium"
-                    data-nav-link="proyectos"
-                    data-i18n="nav.projects"
-                >
-                    Proyectos
-                </a>
-
-                <a
-                    href="#sobre-mi"
-                    class="nav-link block px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition font-medium"
-                    data-nav-link="sobre-mi"
-                    data-i18n="nav.about"
-                >
-                    Sobre mí
-                </a>
-
-                <hr class="my-2 border-gray-100 dark:border-gray-800">
-
-                <div
-                    class="language-item flex items-center justify-between px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition select-none"
-                >
-                    <span data-i18n="nav.language">Idioma</span>
-                    <LanguageToggle client:load />
-                </div>
-
-                <div
-                    class="theme-item flex items-center justify-between px-4 py-2.5 text-sm text-gray-600 dark:text-gray-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition select-none"
-                >
-                    <span>Tema</span>
-                    <ThemeToggle client:load />
-                </div>
-
-            </div>
-        </div>
-
     </nav>
-
 </header>
 
 <script>
-    const toggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('mobile-menu');
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 
-    const openMenu = () => {
-        menu?.classList.remove('hidden');
-    };
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
 
-    const closeMenu = () => {
-        menu?.classList.add('hidden');
-    };
-
-    toggle?.addEventListener('click', (e) => {
-        e.stopPropagation();
-
-        if (menu?.classList.contains('hidden')) {
-            openMenu();
-        } else {
-            closeMenu();
-        }
-    });
-
-    document.addEventListener('click', (e) => {
-        const target = e.target as Node;
-
-        if (
-            menu &&
-            toggle &&
-            !menu.classList.contains('hidden') &&
-            !menu.contains(target) &&
-            !toggle.contains(target)
-        ) {
-            closeMenu();
-        }
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (
-            e.key === 'Escape' &&
-            menu &&
-            !menu.classList.contains('hidden')
-        ) {
-            closeMenu();
-        }
-    });
-
-    document.querySelector('.language-item')?.addEventListener('click', (e) => {
-        const btn = (e.currentTarget as HTMLElement).querySelector('button');
-        const target = e.target as Node;
-
-        if (btn && !btn.contains(target)) {
-            btn.click();
-        }
-    });
-
-    document.querySelector('.theme-item')?.addEventListener('click', (e) => {
-        const btn = (e.currentTarget as HTMLElement).querySelector('button');
-        const target = e.target as Node;
-
-        if (btn && !btn.contains(target)) {
-            btn.click();
-        }
-    });
-
-    // Close the mobile menu after clicking an anchor link
-    document.querySelectorAll('#mobile-menu .nav-link').forEach((link) => {
-        link.addEventListener('click', () => {
-            closeMenu();
-        });
-    });
-
-    // Scroll-spy: highlight the active section link
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-    const sections = ['inicio', 'proyectos', 'sobre-mi'];
-
-    const setActive = (active: string) => {
-        navLinks.forEach((link) => {
-            const isActive = link.dataset.navLink === active;
-            link.classList.toggle('border-blue-600', isActive && link.classList.contains('border-b-2'));
-            link.classList.toggle('text-gray-900', isActive && link.classList.contains('border-b-2'));
-            link.classList.toggle('dark:text-white', isActive && link.classList.contains('border-b-2'));
-            link.classList.toggle('text-blue-600', isActive && !link.classList.contains('border-b-2'));
-            link.classList.toggle('border-transparent', !isActive && link.classList.contains('border-b-2'));
-        });
-    };
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActive(entry.target.id);
+            for (const link of links) {
+                if (link.dataset.navLink === entry.target.id) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
                 }
-            });
-        },
-        { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
-    );
+            }
+        }
+    }, { rootMargin: '-35% 0px -55% 0px' });
 
-    sections.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-    });
+    for (const link of links) {
+        const section = document.getElementById(link.hash.slice(1));
+        if (section) observer.observe(section);
+    }
 </script>

@@ -1,10 +1,15 @@
-<section id="sobre-mi" class="py-6 px-5">
-    <div class="max-w-6xl mx-auto">
+---
+import { translations } from '../../i18n/translations';
+const { about } = translations.es;
+---
+
+<section id="sobre-mi" class="content-section">
+    <div class="page-shell">
 
         <!-- Header -->
-        <div class="mb-10 reveal">
-            <p class="text-blue-500 font-bold tracking-widest text-sm uppercase mb-3" data-i18n="about.subtitle">Quién soy</p>
-            <h2 class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white" data-i18n="about.title">Sobre mí</h2>
+        <div class="section-heading">
+            <p class="section-label" data-i18n="about.subtitle">Quién soy</p>
+            <h2 data-i18n="about.title">Sobre mí</h2>
         </div>
 
         <!-- Bloque principal -->
@@ -12,43 +17,34 @@
 
             <!-- Texto izquierda -->
             <div>
-                <div class="reveal">
-                    <p class="text-2xl sm:text-3xl font-black leading-snug mb-10 text-justify text-gray-900 dark:text-white" data-i18n="about.intro">
-                        Desde pequeño sentí una gran curiosidad por el mundo tecnológico y desde inicios del 2024 empecé a participar en el desarrollo de software empresarial.
-                    </p>
+                <div>
+                    <p class="text-2xl sm:text-3xl font-black leading-snug mb-10 text-pretty text-gray-900 dark:text-white" data-i18n="about.intro">{about.intro}</p>
                 </div>
 
-                <div class="reveal space-y-5 text-gray-500 dark:text-gray-400 text-lg leading-relaxed text-justify">
+                <div class="space-y-5 text-gray-500 dark:text-gray-400 text-lg leading-relaxed text-pretty">
 
-                    <p data-i18n="about.p1">
-                        Estudio Ingeniería de Software en la Universidad Veracruzana, próximo a egresar en julio de 2026.
-                    </p>
+                    <p data-i18n="about.p1">{about.p1}</p>
 
-                    <p data-i18n="about.p2">
-                        He trabajado desarrollando sistemas reales tanto trabajando para empresas como de manera independiente.
-                        Lo cual no solo me ha ayudado a aprender sobre el desarrollo del software, sino también del mantenimiento
-                        y la administración en ambientes de producción reales.
-                    </p>
+                    <p data-i18n="about.p2">{about.p2}</p>
 
-                    <p data-i18n="about.p3">
-                        Creo que el buen software no se trata solo de que funcione, sino de que sea fácil de
-                        mantener, agradable de usar y resuelva un problema de verdad.
-                    </p>
+                    <p data-i18n="about.p4">{about.p4}</p>
+
+                    <p data-i18n="about.p3">{about.p3}</p>
 
                 </div>
 
                 <!-- Stats -->
-                <div class="reveal mt-10 md:mt-18 pt-10 border-t border-gray-200 dark:border-gray-700 grid grid-cols-3 gap-6">
+                <div class="mt-10 md:mt-18 pt-10 border-t border-gray-200 dark:border-gray-700 grid grid-cols-3 gap-3 sm:gap-6">
                     <div>
-                        <p class="text-4xl font-black text-gray-900 dark:text-white">2+</p>
+                        <p class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white">2+</p>
                         <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-i18n="about.stats.years">Años de experiencia</p>
                     </div>
                     <div>
-                        <p class="text-4xl font-black text-gray-900 dark:text-white">4+</p>
+                        <p class="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white">4+</p>
                         <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-i18n="about.stats.projects">Proyectos realizados</p>
                     </div>
                     <div>
-                        <p class="text-4xl font-black text-blue-500">UV</p>
+                        <p class="text-3xl sm:text-4xl font-black text-race">UV</p>
                         <p class="text-gray-500 dark:text-gray-400 text-sm mt-1" data-i18n="about.stats.university">Universidad Veracruzana</p>
                     </div>
                 </div>
@@ -58,17 +54,17 @@
             <!-- Foto + info card -->
             <div class="flex flex-col gap-6">
 
-                <div class="reveal reveal-right">
-                    <div class="rounded-2xl overflow-hidden shadow-xl dark:shadow-black/30 ring-1 ring-gray-200 dark:ring-gray-700 group-hover:shadow-2xl transition-shadow">
+                <div>
+                    <div class="rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
                         <img
                             src="/fotos/HenryTraje.png"
-                            alt="Henry Enoch"
-                            class="w-full h-[420px] object-cover object-top transition-transform duration-700 hover:scale-105"
+                            alt="Henry Enoch" loading="lazy" width="2047" height="2295"
+                            class="w-full h-auto aspect-[4/5] object-cover object-top"
                         />
                     </div>
                 </div>
 
-                <div class="reveal reveal-right mt-4 bg-white dark:bg-gray-800/80 rounded-2xl p-5 shadow-sm dark:shadow-black/20 border border-gray-100 dark:border-gray-700 flex flex-col gap-4">
+                <div class="mt-4 bg-white dark:bg-gray-800/80 rounded-lg p-5 shadow-sm dark:shadow-black/20 border border-gray-100 dark:border-gray-700 flex flex-col gap-4">
 
                     <p class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest" data-i18n="about.info.title">Información</p>
 
@@ -104,7 +100,7 @@
 
                         <div class="flex items-center justify-between">
                             <span class="text-sm text-gray-400 dark:text-gray-500" data-i18n="about.info.languages">Idiomas</span>
-                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300" data-i18n="about.info.languagesValue">Español · Inglés básico</span>
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300" data-i18n="about.info.languagesValue">{about.info.languagesValue}</span>
                         </div>
 
                     </div>
@@ -118,28 +114,28 @@
         <!-- Work style -->
         <div class="mt-12 grid md:grid-cols-3 gap-4">
 
-            <div class="reveal bg-white dark:bg-gray-800/80 p-8 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <p class="text-3xl mb-4">🎯</p>
+            <div class="bg-white dark:bg-gray-800/80 p-8 rounded-lg border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <i class="fa-solid fa-bullseye text-race mb-4" aria-hidden="true"></i>
                 <h4 class="font-black text-lg mb-2 text-gray-900 dark:text-white" data-i18n="about.workStyle.results.title">Orientado a resultados</h4>
-                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-justify" data-i18n="about.workStyle.results.desc">
+                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-pretty" data-i18n="about.workStyle.results.desc">
                     No me conformo con que algo funcione. Me importa que resuelva bien el problema
                     para el que fue creado y que quien lo use lo sienta así.
                 </p>
             </div>
 
-            <div class="reveal bg-white dark:bg-gray-800/80 p-8 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <p class="text-3xl mb-4">⚡</p>
+            <div class="bg-white dark:bg-gray-800/80 p-8 rounded-lg border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <i class="fa-solid fa-bolt text-race mb-4" aria-hidden="true"></i>
                 <h4 class="font-black text-lg mb-2 text-gray-900 dark:text-white" data-i18n="about.workStyle.adaptable.title">Rápido y adaptable</h4>
-                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-justify" data-i18n="about.workStyle.adaptable.desc">
+                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-pretty" data-i18n="about.workStyle.adaptable.desc">
                     He aprendido que en el desarrollo las cosas cambian seguido: requisitos,
                     tecnologías, prioridades. Me adapto a cualquier tipo de cambios.
                 </p>
             </div>
 
-            <div class="reveal bg-white dark:bg-gray-800/80 p-8 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <p class="text-3xl mb-4">🤝</p>
+            <div class="bg-white dark:bg-gray-800/80 p-8 rounded-lg border border-gray-100 dark:border-gray-700 shadow-sm dark:shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <i class="fa-solid fa-people-group text-race mb-4" aria-hidden="true"></i>
                 <h4 class="font-black text-lg mb-2 text-gray-900 dark:text-white" data-i18n="about.workStyle.collaborative.title">Colaborativo</h4>
-                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-justify" data-i18n="about.workStyle.collaborative.desc">
+                <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-pretty" data-i18n="about.workStyle.collaborative.desc">
                     Trabajo bien solo, pero mejor en equipo. Escucho, propongo y no tengo problema
                     en reconocer cuando alguien tiene una mejor idea.
                 </p>
@@ -150,92 +146,92 @@
         <!-- Tecnologías -->
         <div class="mt-16">
 
-            <div class="reveal">
-                <p class="text-blue-500 font-bold tracking-widest text-sm uppercase mb-3" data-i18n="about.techStack.subtitle">Stack tecnológico</p>
+            <div>
+                <p class="section-label" data-i18n="about.techStack.subtitle">Stack tecnológico</p>
                 <h2 class="text-3xl font-black mb-12 text-gray-900 dark:text-white" data-i18n="about.techStack.title">Tecnologías que manejo</h2>
             </div>
 
             <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6">
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" class="w-9 h-9" alt="Laravel"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Laravel</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" class="w-9 h-9" alt="PHP"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">PHP</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" class="w-9 h-9" alt="Express"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Express</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-9 h-9" alt="JavaScript"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">JavaScript</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-9 h-9" alt="MySQL"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">MySQL</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="w-9 h-9" alt="MongoDB"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">MongoDB</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="w-9 h-9" alt="React"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">React</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/astro/astro-original.svg" class="w-9 h-9" alt="Astro"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Astro</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="w-9 h-9" alt="Git"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Git</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="w-9 h-9" alt="GitHub"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">GitHub</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="w-9 h-9" alt="Docker"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Docker</p>
                 </div>
 
-                <div class="reveal reveal-zoom flex flex-col items-center gap-3 group">
-                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all duration-300">
+                <div class="flex flex-col items-center gap-3 group">
+                    <div class="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:scale-110 transition-all duration-300">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" class="w-9 h-9" alt="Tailwind"/>
                     </div>
                     <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Tailwind</p>
@@ -243,7 +239,7 @@
 
             </div>
 
-            <p class="reveal mt-12 text-gray-500 dark:text-gray-400 text-lg leading-relaxed text-justify mb-8">
+            <p class="mt-12 text-gray-500 dark:text-gray-400 text-lg leading-relaxed text-pretty mb-8">
                 <span data-i18n="about.techStack.closing">Estas son las tecnologías con las que he estado trabajado y con las que me siento cómodo. Sin embargo, no me cierro a nada, si un proyecto o equipo requiere algo diferente, lo tomo como una oportunidad de seguir creciendo como parte de mi</span>
                 <span class="text-gray-900 dark:text-white font-semibold" data-i18n="about.techStack.closingHighlight">aprendizaje constante.</span>
             </p>
