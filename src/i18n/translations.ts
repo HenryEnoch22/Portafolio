@@ -2,6 +2,9 @@ export const translations = {
   es: {
     nav: {
       home: 'Inicio',
+      menu: 'Menú de navegación',
+      language: 'Idioma',
+      theme: 'Tema',
       projects: 'Proyectos',
       about: 'Sobre mí',
     },
@@ -183,6 +186,9 @@ Cada solicitud pasa por un flujo de estados que tanto el cliente como el adminis
   en: {
     nav: {
       home: 'Home',
+      menu: 'Navigation menu',
+      language: 'Language',
+      theme: 'Theme',
       projects: 'Projects',
       about: 'About me',
     },

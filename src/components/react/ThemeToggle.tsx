@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import { useLanguage } from "../../i18n/store";
 
 export default function ThemeToggle() {
+  const { t } = useLanguage();
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -22,7 +24,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       className="
-        relative w-9 h-9 flex items-center justify-center
+        nav-preference relative w-9 h-9 flex items-center justify-center
         text-gray-500 dark:text-gray-400
         hover:text-gray-800 dark:hover:text-gray-200
         hover:bg-gray-100 dark:hover:bg-gray-800
@@ -30,7 +32,8 @@ export default function ThemeToggle() {
       "
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <i className={`fa-solid ${dark ? "fa-sun" : "fa-moon"} transition-transform duration-300 ${dark ? "rotate-90" : "rotate-0"}`} />
+      <span className="nav-preference-label">{t.nav.theme}</span>
+      <i aria-hidden="true" className={`fa-solid ${dark ? "fa-sun" : "fa-moon"} transition-transform duration-300 ${dark ? "rotate-90" : "rotate-0"}`} />
     </button>
   );
 }

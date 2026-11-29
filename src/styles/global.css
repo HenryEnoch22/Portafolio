@@ -89,7 +89,9 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
 .nav-links a[aria-current] { border-color: var(--race); }
+.navigation-panel { display: contents; }
 .nav-controls { justify-content: end; gap: .25rem; }
+.nav-preference-label, .navigation-toggle { display: none; }
 
 .hero-section {
   color: #f9f9fa;
@@ -342,9 +344,66 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 
 @media (max-width: 44rem) {
-  section[id] { scroll-margin-top: 7rem; }
-  .site-nav { grid-template-columns: 1fr auto; gap: 0; padding-top: .45rem; }
-  .nav-links { grid-column: 1 / -1; grid-row: 2; gap: 1.5rem; }
+  .site-nav { position: relative; grid-template-columns: minmax(0, 1fr) auto; }
+
+  .navigation-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    background: var(--surface);
+  }
+
+  .navigation-toggle[aria-expanded="true"] {
+    border-color: var(--race);
+    color: var(--race);
+  }
+
+  .navigation-panel {
+    display: none;
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + .5rem);
+    z-index: 1;
+    width: min(18rem, 100%);
+    padding: .5rem;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--race);
+    border-radius: .4rem;
+    background: var(--surface);
+    box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .16);
+  }
+
+  .navigation-toggle[aria-expanded="true"] + .navigation-panel { display: grid; }
+  .navigation-panel .nav-links { display: grid; gap: 0; }
+  .navigation-panel .nav-links a {
+    min-height: 2.75rem;
+    padding: .65rem .5rem;
+    border-bottom: 0;
+    border-inline-start: 2px solid transparent;
+  }
+  .navigation-panel .nav-links a[aria-current] { border-color: var(--race); }
+  .navigation-panel .nav-controls {
+    display: grid;
+    justify-content: stretch;
+    margin-top: .4rem;
+    padding-top: .4rem;
+    border-top: 1px solid var(--line);
+  }
+  .nav-controls .nav-preference {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 2.75rem;
+    gap: 1rem;
+    padding-inline: .5rem;
+    color: var(--ink);
+  }
+  .nav-controls .nav-preference-label { display: inline; font-size: .875rem; font-weight: 650; }
+
   .hero-layout { grid-template-columns: 1fr; }
   .hero-portrait { width: min(100%, 27rem); }
 }
